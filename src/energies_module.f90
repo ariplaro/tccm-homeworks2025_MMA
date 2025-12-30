@@ -3,17 +3,19 @@ module energies
 
         contains
         
-        double precision function V(epsilon, sigma, nat, distance)
+        double precision function V(nat, distance)
                 implicit none
 
                 integer, intent(in) :: nat
-                double precision, intent(in) :: epsilon, sigma
                 double precision, intent(in) :: distance(nat, nat)
 
                 integer :: i, j
                 double precision :: r, sr6, sr12
+                double precision :: epsilon, sigma
+                
 
-
+                epsilon = 0.997d0
+                sigma   = 3.405d0
                 V = 0.0d0
                 do i = 1, nat
                         do j = i+1, nat
