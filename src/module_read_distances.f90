@@ -62,5 +62,50 @@ contains
                 close(200) 
 
      endsubroutine !Read_xyz(nat,nconf,coord,boxlen)
+     
+     subroutine Distances(coord,distance,nat) !Subroutine that calculates the distances between the atoms
+
+                implicit none
+                integer, parameter :: rk = selected_real_kind(14,17)
+                integer, parameter :: ik = selected_int_kind(8)
+                integer(ik),intent(in) :: nat 
+                real(rk),allocatable,intent(in) :: coord(:,:,:)
+                real(rk),allocatable,intent(out) :: distance(:,:)
+                integer(ik) :: i,j
+                
+                open(unit=200, file='dyn.out', status='old', position='append') 
+
+                allocate(distance(nat,nat))
+
+                ! Distancia 1-2
+                distance(1,2) = sqrt( (coord(1,2,1)-coord(1,1,1))**2 &
+                                    + (coord(2,2,1)-coord(2,1,1))**2 &
+                                    + (coord(3,2,1)-coord(3,1,1))**2 )
+                distance(2,1) = distance(1,2)
+
+                ! Distancia 2-3
+                distance(2,3) = sqrt( (coord(1,3,1)-coord(1,2,1))**2 &
+                                    + (coord(2,3,1)-coord(2,2,1))**2 &
+                                    + (coord(3,3,1)-coord(3,2,1))**2 )
+                distance(3,2) = distance(2,3)
+
+                ! Distancia 3-1
+                distance(3,1) = sqrt( (coord(1,1,1)-coord(1,3,1))**2 &
+                                    + (coord(2,1,1)-coord(2,3,1))**2 &
+                                    + (coord(3,1,1)-coord(3,3,1))**2 )
+                distance(1,3) = distance(3,1)
+
+                write(200,*) "" 
+                write(200,*) "The distances matrix is:" 
+                do i = 1, nat
+                   do j = 1, nat
+                      write(200,'(F12.6)', advance='no') distance(i,j)
+                   enddo
+                      write(200,*) ""
+                enddo
+
+                close(200)
+
+     endsubroutine !Distances(coord,distance,nat)
 
 endmodule 
