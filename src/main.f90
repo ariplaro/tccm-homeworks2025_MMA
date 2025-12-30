@@ -16,7 +16,7 @@ call Distances(coord,distance,nat)
   open(newunit=iu, file="dyn.out", status="old", position="append", action="write")
 
   write(iu,*)                     
-  write(iu,'(A,F12.6)') "Lennard-Jones potential:", Vlj, "kJ/mol"
+  write(iu,'(A,F12.6)') "Lennard-Jones potential:", Vlj "kJ/mol"
 
   close(iu)
 
