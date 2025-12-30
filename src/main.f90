@@ -1,16 +1,24 @@
 program dynamic
 use subroutines   
-use energies_module
+use energies
 
      implicit none
      integer, parameter :: rk = selected_real_kind(14,17)!real kind
      integer, parameter :: ik = selected_int_kind(8)!integer kind
-     integer(ik) :: nat,nconf
+     integer(ik) :: nat,nconf,iu
      real(rk),allocatable :: coord(:,:,:),boxlen(:,:),distance(:,:)
+     real(rk) :: Vlj
 
 call Read_xyz(nat,nconf,coord,boxlen) 
 call Distances(coord,distance,nat)
-call V(nat, distance)
+
+  Vlj = V(nat, distance)      ! Se llama a una función V de enegies module.
+  open(newunit=iu, file="dyn.out", status="old", position="append", action="write")
+
+  write(iu,*)                     
+  write(iu,'(A,F12.6)') "Lennard-Jones potential:", Vlj, "kJ/mol"
+
+  close(iu)
 
 endprogram !dynamic
 

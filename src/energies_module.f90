@@ -28,13 +28,6 @@ module energies
                         enddo
                 enddo
 
-                open(newunit=iu, file="dyn.out", status="old", position="append", action="write")
-
-                write(iu,*) "Lennard-Jones potential:"
-                write(iu,*) V
-
-                close(iu)
-
         end function V
 
 
