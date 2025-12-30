@@ -1,0 +1,33 @@
+subroutine compute_acc(nat, coord, mass, distance, acceleration)
+
+        implicit none
+
+        integer                       :: i, j 
+        ! i is the number of each atom we are computing the acceleration of
+        ! j is the number of each of the rest of the atoms, interacting with i
+        integer, intent(in)           :: nat
+        double precision, intent(in)  :: coord(nat, 3)
+        double precision, intent(in)  :: mass(nat)
+        double precision, intent(in)  :: distance(nat, nat)
+        double precision, intent(out) :: acceleration(nat, 3)
+
+        a_x = 0.00d0
+        a_y = 0.00d0
+        a_z = 0.00d0
+
+        do i = 1, nat
+                do j = 1, nat
+                        r = distance(i, j)
+                        if (r > 0.00d0) then
+                                u_ij = ( 24 * epsilon / r * ( ( sigma / r ) ** 6 ) - 2 * ( sigma / r ) ** 12 ) 
+                                a_x = a_x + u_ij * ( ( coord(i, 1) - coord(j, 1) ) / ( r ) )   
+                                a_y = a_y + u_ij * ( ( coord(i, 2) - coord(j, 2) ) / ( r ) )
+                                a_z = a_z + u_ij * ( ( coord(i, 3) - coord(j, 3) ) / ( r ) )
+                        endif
+                end do
+                        acceleration(i, 1) = - ( 1 / mass(i) ) * a_x
+                        acceleration(i, 2) = - ( 1 / mass(i) ) * a_y
+                        acceleration(i, 3) = - ( 1 / mass(i) ) * a_z
+        end do
+
+end subroutine compute_acc
