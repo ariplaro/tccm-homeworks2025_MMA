@@ -9,7 +9,7 @@ module energies
                 integer, intent(in) :: nat
                 double precision, intent(in) :: distance(nat, nat)
 
-                integer :: i, j
+                integer :: i, j, iu
                 double precision :: r, sr6, sr12
                 double precision :: epsilon, sigma
                 
@@ -27,6 +27,14 @@ module energies
                                 endif
                         enddo
                 enddo
+
+                open(newunit=iu, file="dyn.out", status="old", position="append", action="write")
+
+                write(iu,*) "Lennard-Jones potential:"
+                write(iu,*) V
+
+                close(iu)
+
         end function V
 
 

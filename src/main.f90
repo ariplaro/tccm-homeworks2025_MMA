@@ -1,5 +1,6 @@
 program dynamic
 use subroutines   
+use energies_module
 
      implicit none
      integer, parameter :: rk = selected_real_kind(14,17)!real kind
@@ -9,6 +10,7 @@ use subroutines
 
 call Read_xyz(nat,nconf,coord,boxlen) 
 call Distances(coord,distance,nat)
+call V(nat, distance)
 
 endprogram !dynamic
 
