@@ -6,7 +6,7 @@ program test_lj
   double precision :: epsilon, sigma, Vtot
   double precision, allocatable :: distance(:,:)
 
-  Natoms  = 2
+  nat  = 2
   epsilon = 0.997d0
   sigma   = 3.405d0
 
