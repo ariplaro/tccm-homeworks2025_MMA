@@ -1,0 +1,66 @@
+!+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+!Main Module which contains all the subroutines and functions
+!+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+module subroutines  
+contains 
+
+     subroutine Read_xyz(nat,nconf,coord,boxlen) !Subroutine that reads xyz/input coordinate files 
+               
+                implicit none   
+                integer, parameter :: rk = selected_real_kind(14,17) 
+                integer, parameter :: ik = selected_int_kind(8) 
+                character(len=200) :: lines
+                integer(ik) :: i,j,ierror,nlin,ios 
+                integer(ik),intent(out) :: nat,nconf  
+                real(rk),allocatable,intent(out) :: coord(:,:,:),boxlen(:,:)
+
+                open(unit=100, file='inp.txt')  
+                open(unit=200, file='dyn.out')  
+
+                write(200,*) "Reading .xyz file..."
+                write(200,*) ""                     
+
+                i=0                                      
+                do                                              
+                 read(100,'(A)',IOSTAT=ierror) lines      
+                 if (ierror.ne.0) exit                  
+                 i=i+1                                  
+                enddo                                   
+                nlin=i       
+
+                rewind(100) 
+                read(100,*) nat 
+                nconf=nlin/(nat+2) 
+                rewind(100) 
+
+                !For the Output
+                write(200,*) "number of lines in the file: ", nlin
+                write(200,*) "number of atoms: ", nat
+                write(200,*) "number of configurations: ", nconf
+                write(200,*) ""
+                write(200,*) "Check if file parameters have been read correctly!!!"
+                write(200,*) ""
+
+                allocate(coord(4,nat,nconf),boxlen(3,nconf)) 
+                boxlen(:,:) = 0.0_rk 
+
+                do i=1,nconf                 
+                  read(100,*) nat            
+                  read(100,'(A)') lines                      
+                  ios = 0                                              
+                  read(lines,*,iostat=ios) boxlen(:,i)       
+                  if (ios /= 0) boxlen(:,i) = 0.0_rk          
+                  write(200,*) "box parameters = ", boxlen(:,i)   
+                  write(200,*) "Initial coordinates x,y,z and mass of each atom:" 
+                    do j=1,nat               
+                       read(100,*) coord(:,j,i) 
+                       write(200,*) coord(:,j,i)   
+                    enddo
+                enddo
+
+                close(100) 
+                close(200) 
+
+     endsubroutine !Read_xyz(nat,nconf,coord,boxlen)
+
+endmodule 
