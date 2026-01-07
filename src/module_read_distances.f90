@@ -36,9 +36,9 @@ contains
                 rewind(100) 
 
                 !For the Output
-                write(200,*) "number of lines in the file: ", nlin
-                write(200,*) "number of atoms: ", nat
-                write(200,*) "number of configurations: ", nconf
+                write(200,'(A,I5)') "number of lines in the file: ", nlin
+                write(200,'(A,I17)') "number of atoms: ", nat
+                write(200,'(A,I8)') "number of configurations: ", nconf
                 write(200,*) ""
                 write(200,*) "Check if file parameters have been read correctly!!!"
                 write(200,*) ""
@@ -54,7 +54,8 @@ contains
                   read(lines,*,iostat=ios) boxlen(:,i)       
                   if (ios /= 0) boxlen(:,i) = 0.0_rk          
                   write(200,*) "box parameters = ", boxlen(:,i)   
-                  write(200,*) "Initial coordinates x,y,z and mass of each atom:" 
+                  write(200,*) ""
+                  write(200,*) "============Initial coordinates x,y,z and mass of each atom============" 
                     do j=1,nat               
                        read(100,*) coord(:,j,i) 
                        write(200,*) coord(:,j,i)   
