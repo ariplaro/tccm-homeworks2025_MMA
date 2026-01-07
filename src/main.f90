@@ -20,7 +20,7 @@ program dynamic
   real(rk) :: time_ps
 
   ! -------------------------
-  ! parámetros del enunciado
+  ! Parameters of the statement
   ! -------------------------
   dt     = 0.02_rk
   nsteps = 1000
@@ -30,13 +30,13 @@ program dynamic
   sigma   = 3.405_rk
 
   ! -------------------------
-  ! Leer input
+  ! Input reading
   ! -------------------------
   call Read_xyz(nat, nconf, coord_in, boxlen)
 
   allocate(coord(nat,3), vel(nat,3), acc(nat,3), distance(nat,nat), mass(nat))
 
-  ! usar la primera configuración como estado inicial
+  ! Use the first configuration as a initial state
   do i = 1, nat
      coord(i,1) = coord_in(1,i,1)
      coord(i,2) = coord_in(2,i,1)
@@ -45,6 +45,18 @@ program dynamic
   end do
 
   vel(:,:) = 0.0_rk
+
+     ! energías (con tus funciones)
+     Vlj  = V(nat, distance)
+     Tkin = T_kinetic(nat, vel, mass)
+     Etot = E_total(Tkin, Vlj)
+
+  ! escribir en dyn.out
+  open(newunit=iu, file="dyn.out", status="unknown", position="append", action="write")
+  write(iu,'(A,1X,ES16.8,1X,A,1X,ES16.8,1X,A,1X,ES16.8)') &
+     "Lennard-Jones potential:", Vlj,"kJ/mol" &
+     "Kinetic energy:",          Tkin,"kJ/mol" &
+     "Total energy:",            Etot,"kJ/mol"
 
   ! -------------------------
   ! Inicial: distancias + aceleración a(0)
@@ -71,9 +83,9 @@ program dynamic
   do step = 0, nsteps
 
      ! energías (con tus funciones)
-     Vlj  = V(nat, distance)
-     Tkin = T_kinetic(nat, vel, mass)
-     Etot = E_total(Tkin, Vlj)
+!     Vlj  = V(nat, distance)
+!     Tkin = T_kinetic(nat, vel, mass)
+!     Etot = E_total(Tkin, Vlj)
 
      ! escribir xyz cada M pasos (incluye step=0)
      if (mod(step, M) == 0) then
