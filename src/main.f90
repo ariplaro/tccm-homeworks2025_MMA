@@ -43,30 +43,6 @@ program dynamic
 
   vel(:,:) = 0.0_rk
 
-     ! energías (con tus funciones)
-     Vlj  = V(nat, distance)
-     Tkin = T_kinetic(nat, vel, mass)
-     Etot = E_total(Tkin, Vlj)
-
-  ! escribir en dyn.out
-open(newunit=iu_out, file="dyn.out", status="unknown", position="append", action="write")
-
-write(iu_out,*)
-write(iu_out,'(A)') "==================== Initial Energies ===================="
-
-write(iu_out,'(A,1X,ES16.8,1X,A)') &
-     "Lennard-Jones potential:", Vlj, "kJ/mol"
-
-write(iu_out,'(A,1X,ES16.8,1X,A)') &
-     "Kinetic energy:",          Tkin, "kJ/mol"
-
-write(iu_out,'(A,1X,ES16.8,1X,A)') &
-     "Total energy:",            Etot, "kJ/mol"
-
-write(iu_out,'(A)') "================================================="
-
-close(iu_out)
-
   ! -------------------------
   ! Inicial: distancias + aceleración a(0)
   ! -------------------------
