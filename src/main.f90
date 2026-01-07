@@ -2,7 +2,7 @@ program dynamic
   use subroutines
   use energies
   use module_verlet
-  !INCLUIR MODULO DE ACELERACIONES DE LA SEÑORA ARIADNA NAVA
+  use acceleration
 
   implicit none
   integer, parameter :: rk = selected_real_kind(14,17)
@@ -52,11 +52,23 @@ program dynamic
      Etot = E_total(Tkin, Vlj)
 
   ! escribir en dyn.out
-  open(newunit=iu, file="dyn.out", status="unknown", position="append", action="write")
-  write(iu,'(A,1X,ES16.8,1X,A,1X,ES16.8,1X,A,1X,ES16.8)') &
-     "Lennard-Jones potential:", Vlj,"kJ/mol" &
-     "Kinetic energy:",          Tkin,"kJ/mol" &
-     "Total energy:",            Etot,"kJ/mol"
+open(newunit=iu_out, file="dyn.out", status="unknown", position="append", action="write")
+
+write(iu_out,*)
+write(iu_out,'(A)') "==================== Initial Energies ===================="
+
+write(iu_out,'(A,1X,ES16.8,1X,A)') &
+     "Lennard-Jones potential:", Vlj, "kJ/mol"
+
+write(iu_out,'(A,1X,ES16.8,1X,A)') &
+     "Kinetic energy:",          Tkin, "kJ/mol"
+
+write(iu_out,'(A,1X,ES16.8,1X,A)') &
+     "Total energy:",            Etot, "kJ/mol"
+
+write(iu_out,'(A)') "================================================="
+
+close(iu_out)
 
   ! -------------------------
   ! Inicial: distancias + aceleración a(0)
