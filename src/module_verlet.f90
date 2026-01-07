@@ -1,8 +1,8 @@
 module verlet
-  use subroutines          ! compute_distances
-  use acceleration  ! compute_acc
+  use subroutines          ! Compute_distances
+  use acceleration  ! Compute_acc
 contains
-  ! Velocity-Verlet (un paso)
+  ! Velocity-Verlet (one step)
   subroutine verlet_step(nat, dt, coord, vel, mass, epsilon, sigma, distance, acc)
     implicit none
     integer, parameter :: rk = selected_real_kind(14,17)
@@ -17,17 +17,17 @@ contains
 
     real(rk) :: acc_new(nat,3)
 
-    ! 1) posiciones
+    ! 1) Positions
     coord(:,:) = coord(:,:) + vel(:,:)*dt + 0.5_rk*acc(:,:)*dt*dt
 
-    ! 2) media velocidad
+    ! 2) Mean velocity
     vel(:,:) = vel(:,:) + 0.5_rk*acc(:,:)*dt
 
-    ! 3) nuevas distancias + aceleraciones
+    ! 3) New distances + accelerations
     call compute_distances(nat, coord, distance)
     call compute_acc(nat, coord, mass, distance, epsilon, sigma, acc_new)
 
-    ! 4) terminar velocidades
+    ! 4) Finish speeds
     vel(:,:) = vel(:,:) + 0.5_rk*acc_new(:,:)*dt
 
     acc(:,:) = acc_new(:,:)

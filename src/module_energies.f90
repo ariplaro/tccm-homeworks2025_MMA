@@ -13,10 +13,9 @@ module energies
                 double precision :: r, sr6, sr12
                 double precision :: epsilon, sigma
                 
-
-               ! epsilon = 0.997d0
-               ! sigma   = 3.405d0
+                !Initialization of the potential energy variable to 0
                 V = 0.0d0
+                !Loop to compute the Lennard Jones potential               
                 do i = 1, nat
                         do j = i+1, nat
                                 r = distance(i, j)
