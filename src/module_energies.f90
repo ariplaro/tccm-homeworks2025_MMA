@@ -3,7 +3,7 @@ module energies
 
         contains
         
-        double precision function V(nat, distance)
+        double precision function V(nat, distance, epsilon, sigma)
                 implicit none
 
                 integer, intent(in) :: nat
@@ -14,8 +14,8 @@ module energies
                 double precision :: epsilon, sigma
                 
 
-                epsilon = 0.997d0
-                sigma   = 3.405d0
+               ! epsilon = 0.997d0
+               ! sigma   = 3.405d0
                 V = 0.0d0
                 do i = 1, nat
                         do j = i+1, nat

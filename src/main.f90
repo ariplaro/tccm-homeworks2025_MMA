@@ -68,7 +68,7 @@ program dynamic
   do step = 0, nsteps
 
      ! Energies (with the corresponding functions)
-     Vlj  = V(nat, distance)
+     Vlj  = V(nat, distance, epsilon, sigma)
      Tkin = T_kinetic(nat, vel, mass)
      Etot = E_total(Tkin, Vlj)
 
