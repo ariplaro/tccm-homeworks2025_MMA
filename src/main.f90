@@ -55,8 +55,8 @@ program dynamic
   open(newunit=iu_out, file="dyn.out", status="old", position="append", action="write")
   write(iu_out,*) ""
   write(iu_out,*) "Starting MD with Velocity-Verlet:"
-  write(iu_out,'(A,F10.4)') "dt = ", dt
-  write(iu_out,'(A,I6)')    "nsteps = ", nsteps
+  write(iu_out,'(A,F17.4)') "dt = ", dt
+  write(iu_out,'(A,I13)')    "nsteps = ", nsteps
   write(iu_out,'(A,I6)')    "write every M = ", M
   close(iu_out)
 
