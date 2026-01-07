@@ -1,6 +1,3 @@
-!+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-!Main Module which contains all the subroutines and functions
-!+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 module subroutines  
 contains 
 
@@ -107,5 +104,31 @@ contains
                 close(200)
 
      endsubroutine !Distances(coord,distance,nat)
+
+          subroutine compute_distances(nat, coord, distance)
+                implicit none
+                integer, parameter :: rk = selected_real_kind(14,17)
+                integer, parameter :: ik = selected_int_kind(8)
+
+                integer(ik), intent(in) :: nat
+                real(rk), intent(in)    :: coord(nat,3)
+                real(rk), intent(out)   :: distance(nat,nat)
+
+                integer(ik) :: i, j
+                real(rk) :: dx, dy, dz
+
+                distance(:,:) = 0.0_rk
+
+                do i = 1, nat
+                   do j = i+1, nat
+                      dx = coord(j,1) - coord(i,1)
+                      dy = coord(j,2) - coord(i,2)
+                      dz = coord(j,3) - coord(i,3)
+                      distance(i,j) = sqrt(dx*dx + dy*dy + dz*dz)
+                      distance(j,i) = distance(i,j)
+                   end do
+                end do
+
+     end subroutine compute_distances
 
 endmodule 
