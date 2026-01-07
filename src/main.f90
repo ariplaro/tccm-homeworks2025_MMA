@@ -44,13 +44,13 @@ program dynamic
   vel(:,:) = 0.0_rk
 
   ! -------------------------
-  ! Inicial: distancias + aceleración a(0)
+  ! Initial: distances + acceleration a(0)
   ! -------------------------
   call compute_distances(nat, coord, distance)
   call compute_acc(nat, coord, mass, distance, epsilon, sigma, acc)
 
   ! -------------------------
-  ! abrir outputs
+  ! open outputs
   ! -------------------------
   open(newunit=iu_out, file="dyn.out", status="old", position="append", action="write")
   write(iu_out,*) ""
@@ -63,30 +63,30 @@ program dynamic
   open(newunit=iu_xyz, file="trajectory.xyz", status="replace", action="write")
 
   ! -------------------------
-  ! loop dinámica, Aquí inicia la DYN
+  ! Dynamic loop. Here it starts the dynamic
   ! -------------------------
   do step = 0, nsteps
 
-     ! energías (con tus funciones)
+     ! Energies (with the corresponding functions)
      Vlj  = V(nat, distance)
      Tkin = T_kinetic(nat, vel, mass)
      Etot = E_total(Tkin, Vlj)
 
-     ! escribir xyz cada M pasos (incluye step=0)
+     ! Write xyz each M step (includes step=0)
      if (mod(step, M) == 0) then
         time_ps = step * dt
         write(iu_xyz,'(I0)') nat
         write(iu_xyz,'(A,I0,A,F10.4,A,3(1X,F14.6))') "step=", step, " time(ps)=", time_ps, &
-                                                     "  T V E =", Tkin, Vlj, Etot
+                                                     "        T V E (kJ/mol) =", Tkin, Vlj, Etot
         do i = 1, nat
            write(iu_xyz,'(A,3(1X,F12.6))') "Ar", coord(i,1), coord(i,2), coord(i,3)
         end do
      end if
 
-     ! si ya llegamos al último step, no actualizamos más
+     ! If we've reached the last step, we won't update anymore.
      if (step == nsteps) exit
 
-     ! paso Verlet
+     ! Verlet step
      call verlet_step(nat, dt, coord, vel, mass, epsilon, sigma, distance, acc)
 
   end do
