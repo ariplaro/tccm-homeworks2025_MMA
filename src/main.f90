@@ -1,19 +1,16 @@
 program dynamic
   use subroutines
   use energies
-  use module_verlet
+  use verlet
   use acceleration
 
   implicit none
   integer, parameter :: rk = selected_real_kind(14,17)
   integer, parameter :: ik = selected_int_kind(8)
-
   integer(ik) :: nat, nconf
   integer :: step, nsteps, M, iu_out, iu_xyz, i
-
   real(rk), allocatable :: coord_in(:,:,:), boxlen(:,:)
   real(rk), allocatable :: coord(:,:), vel(:,:), acc(:,:), distance(:,:), mass(:)
-
   real(rk) :: dt
   real(rk) :: epsilon, sigma
   real(rk) :: Vlj, Tkin, Etot
@@ -95,9 +92,9 @@ close(iu_out)
   do step = 0, nsteps
 
      ! energías (con tus funciones)
-!     Vlj  = V(nat, distance)
-!     Tkin = T_kinetic(nat, vel, mass)
-!     Etot = E_total(Tkin, Vlj)
+     Vlj  = V(nat, distance)
+     Tkin = T_kinetic(nat, vel, mass)
+     Etot = E_total(Tkin, Vlj)
 
      ! escribir xyz cada M pasos (incluye step=0)
      if (mod(step, M) == 0) then
