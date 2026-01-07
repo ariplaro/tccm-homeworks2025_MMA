@@ -76,8 +76,8 @@ program dynamic
      if (mod(step, M) == 0) then
         time_ps = step * dt
         write(iu_xyz,'(I0)') nat
-        write(iu_xyz,'(A,I0,A,F10.4,A,3(1X,F14.6))') "step=", step, " time(ps)=", time_ps, &
-                                                     "        T V E (kJ/mol) =", Tkin, Vlj, Etot
+        write(iu_xyz,'(A,I1,A,F10.4,A,3(1X,F14.6))') "step=", step, " time(ps)=", time_ps, &
+                                                     "                  T V E (kJ/mol) =", Tkin, Vlj, Etot
         do i = 1, nat
            write(iu_xyz,'(A,3(1X,F12.6))') "Ar", coord(i,1), coord(i,2), coord(i,3)
         end do
