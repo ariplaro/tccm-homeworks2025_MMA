@@ -1,4 +1,4 @@
-# Molecular Dynamics Code (Lennard-Jones)
+# Molecular Dynamics Code 
 
 This project implements a simple Molecular Dynamics (MD) simulation code
 based on the Lennard-Jones potential. The goal is to illustrate the basic
@@ -15,6 +15,7 @@ This project was developed as part of a university assignment.
 ||-module_energies.f90
 ||-module_read_distances.f90
 ||-module_acceleration.f90
+||-module_verlet.f90
 |-test/
 |-doc/
 |-README.md
