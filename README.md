@@ -9,7 +9,7 @@ This project was developed as part of a university assignment.
 
 ---
 
-## Directory structure--> Esto terminar de hacerlo cuando terminemos todo bien
+## Directory structure
 |-src/
 ||-main.f90
 ||-module_energies.f90
