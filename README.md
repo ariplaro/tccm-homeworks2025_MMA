@@ -16,7 +16,11 @@ This project was developed as part of a university assignment.
 ||-module_read_distances.f90
 ||-module_acceleration.f90
 ||-module_verlet.f90
+||-compiler
 |-test/
+||-dyn.out
+||-trajectory.xyz
+||-notes
 |-doc/
 |-README.md
 |-INSTALL.md
@@ -32,7 +36,7 @@ This project was developed as part of a university assignment.
 
 ---
 
-## Features--> Una vez terminado ponerlo más exactamente
+## Features
 
 - Computation of interatomic distances
 - Lennard-Jones potential energy calculation
