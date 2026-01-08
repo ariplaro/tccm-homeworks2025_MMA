@@ -12,13 +12,15 @@ use energies
 call Read_xyz(nat,nconf,coord,boxlen) 
 call Distances(coord,distance,nat)
 
-  Vlj = V(nat, distance)      ! Se llama a una función V de enegies module.
+  Vlj = V(nat, distance)      ! We are calling the function C in the "energies" module"
   open(newunit=iu, file="dyn.out", status="old", position="append", action="write")
 
   write(iu,*)                     
   write(iu,'(A,1X,F12.6,1X,A)') "Lennard-Jones potential:", Vlj, "kJ/mol"
   
   close(iu)
+
+use module_acceleration
 
 endprogram !dynamic
 
